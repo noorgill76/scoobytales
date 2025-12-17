@@ -1,0 +1,1381 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ScoobyTales — Pet Stories, Lost & Found, Nearby Care</title>
+
+  <!-- Favicon + social preview -->
+  <link rel="icon" href="IMG_0106.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="IMG_0106.jpg">
+  <meta name="description" content="ScoobyTales — a fun, story-first pet community with Lost & Found, nearby vet care, and trainer contacts.">
+  <meta property="og:title" content="ScoobyTales">
+  <meta property="og:description" content="Stories • Lost & Found • Nearby Care • Trainers">
+  <meta property="og:image" content="IMG_0106.jpg">
+  <meta name="theme-color" content="#F6C1CC">
+
+  <!-- Elegant + readable fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --blush:#F6C1CC;
+      --rose:#C93A4A;
+      --gold:#E6B65C;
+      --ivory:#FFF9F2;
+      --char:#3A2E2A;
+
+      --border:rgba(58,46,42,0.10);
+      --muted:rgba(58,46,42,0.72);
+
+      --shadow: 0 14px 30px rgba(58, 46, 42, 0.10);
+      --shadow2: 0 10px 22px rgba(58, 46, 42, 0.08);
+
+      --r: 22px;
+      --r2: 16px;
+      --max: 1180px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--char);
+      background:
+        radial-gradient(1100px 520px at 10% 0%, rgba(246,193,204,0.60), rgba(246,193,204,0) 60%),
+        radial-gradient(1000px 600px at 90% 15%, rgba(230,182,92,0.22), rgba(230,182,92,0) 55%),
+        linear-gradient(180deg, #fff 0%, var(--ivory) 55%, #fff 100%);
+    }
+    a{ color:inherit; text-decoration:none; }
+    button, input, select, textarea{ font:inherit; }
+
+    .container{ width:min(var(--max), calc(100% - 40px)); margin:0 auto; }
+
+    /* Top bar */
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 249, 242, 0.72);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(58,46,42,0.08);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding: 14px 0;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width: 220px;
+    }
+    .appicon{
+      width: 42px;
+      height: 42px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+      background:#fff;
+      display:grid;
+      place-items:center;
+      flex: 0 0 auto;
+    }
+    .appicon img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .brandtext{ display:flex; flex-direction:column; line-height:1.1; }
+    .brandtext strong{
+      font-family: "Playfair Display", serif;
+      font-size: 18px;
+      letter-spacing: 0.2px;
+    }
+    .brandtext span{
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .tabs{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      flex-wrap: wrap;
+      justify-content:center;
+    }
+    .tab{
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(58,46,42,0.10);
+      background: rgba(255,255,255,0.70);
+      color: rgba(58,46,42,0.75);
+      cursor:pointer;
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .tab:hover{ transform: translateY(-1px); box-shadow: var(--shadow2); }
+    .tab.active{
+      background: linear-gradient(135deg, rgba(201,58,74,1), rgba(246,193,204,1));
+      color:#fff;
+      border-color: rgba(201,58,74,0.35);
+    }
+
+    .right{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:flex-end;
+      min-width: 220px;
+    }
+    .pill{
+      border: 1px solid rgba(58,46,42,0.12);
+      background: rgba(255,255,255,0.70);
+      border-radius: 999px;
+      padding: 10px 12px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      box-shadow: 0 6px 14px rgba(58,46,42,0.06);
+    }
+    .pill input{
+      border:none;
+      outline:none;
+      background: transparent;
+      width: 210px;
+      font-size: 13px;
+      color: rgba(58,46,42,0.85);
+    }
+
+    .btn{
+      border: 1px solid rgba(58,46,42,0.14);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-weight: 800;
+      font-size: 13px;
+      background: rgba(255,255,255,0.7);
+      box-shadow: 0 6px 14px rgba(58,46,42,0.06);
+      transition: transform 160ms ease, box-shadow 160ms ease;
+      cursor:pointer;
+      user-select:none;
+    }
+    .btn:hover{ transform: translateY(-1px); box-shadow: var(--shadow2); }
+    .btn:active{ transform: translateY(0px) scale(0.99); }
+    .btn-primary{
+      border-color: rgba(201,58,74,0.40);
+      background: linear-gradient(135deg, rgba(201,58,74,1), rgba(246,193,204,1));
+      color:#fff;
+    }
+    .btn-gold{
+      border-color: rgba(230,182,92,0.55);
+      background: linear-gradient(135deg, rgba(230,182,92,0.95), rgba(255,249,242,0.9));
+      color: rgba(58,46,42,0.95);
+    }
+
+    /* Hero */
+    .hero{ padding: 34px 0 18px; }
+    .heroWrap{
+      display:grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .heroCard{
+      border-radius: calc(var(--r) + 6px);
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.72);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position: relative;
+    }
+    .heroCard::before{
+      content:"";
+      position:absolute;
+      inset: -120px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(246,193,204,0.78), rgba(246,193,204,0) 58%),
+        radial-gradient(circle at 75% 25%, rgba(201,58,74,0.25), rgba(201,58,74,0) 60%),
+        radial-gradient(circle at 50% 85%, rgba(230,182,92,0.28), rgba(230,182,92,0) 58%);
+      transform: rotate(10deg);
+    }
+    .heroLeft{ padding: 22px; position: relative; }
+
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(58,46,42,0.10);
+      background: rgba(255,249,242,0.75);
+      font-size: 13px;
+      color: rgba(58,46,42,0.75);
+      box-shadow: 0 6px 16px rgba(58,46,42,0.06);
+    }
+    .dot{
+      width:9px;
+      height:9px;
+      border-radius:999px;
+      background: var(--gold);
+      box-shadow: 0 0 0 4px rgba(230,182,92,0.20);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse{
+      0%,100%{ transform: scale(1); }
+      50%{ transform: scale(1.15); }
+    }
+
+    h1{
+      font-family: "Playfair Display", serif;
+      font-size: clamp(34px, 4vw, 54px);
+      line-height: 1.02;
+      margin: 14px 0 12px;
+      letter-spacing: -0.4px;
+    }
+    .sub{
+      margin: 0;
+      color: rgba(58,46,42,0.80);
+      line-height: 1.65;
+      max-width: 62ch;
+      font-size: 15px;
+    }
+    .heroActions{ display:flex; gap: 10px; flex-wrap:wrap; margin-top: 16px; }
+    .quickRow{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .quick{
+      border-radius: var(--r2);
+      border: 1px solid rgba(58,46,42,0.10);
+      background: rgba(255,255,255,0.75);
+      padding: 12px 14px;
+      box-shadow: 0 10px 22px rgba(58,46,42,0.06);
+      transition: transform 160ms ease;
+    }
+    .quick:hover{ transform: translateY(-2px); }
+    .quick strong{ display:block; font-size: 14px; }
+    .quick span{ display:block; margin-top: 4px; font-size: 12px; color: rgba(58,46,42,0.70); }
+
+    .cover{
+      border-radius: calc(var(--r) + 6px);
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.72);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position: relative;
+      min-height: 280px;
+      transform: translateZ(0);
+    }
+    .cover img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display:block;
+      transition: transform 300ms ease;
+    }
+    .cover:hover img{ transform: scale(1.03); }
+
+    .coverOverlay{
+      position:absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(246,193,204,0.25), rgba(246,193,204,0) 55%),
+        radial-gradient(circle at 80% 20%, rgba(230,182,92,0.18), rgba(230,182,92,0) 55%),
+        linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.0));
+      pointer-events:none;
+    }
+
+    .coverBadge{
+      position:absolute;
+      left: 14px;
+      bottom: 14px;
+      right: 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(58,46,42,0.10);
+      background: rgba(255,249,242,0.88);
+      padding: 12px 12px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      box-shadow: 0 10px 22px rgba(58,46,42,0.08);
+    }
+    .coverBadge strong{ font-family: "Playfair Display", serif; font-size: 16px; }
+    .coverBadge span{ display:block; font-size: 12px; color: rgba(58,46,42,0.70); margin-top: 2px; }
+
+    /* Panels */
+    main{ padding-bottom: 48px; }
+    .grid{ margin-top: 16px; display:grid; grid-template-columns: 1fr; gap: 14px; }
+
+    .panel{
+      border-radius: calc(var(--r) + 4px);
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.74);
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+      animation: fadeUp 220ms ease both;
+    }
+    @keyframes fadeUp{
+      from{ opacity:0; transform: translateY(8px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+
+    .panelHead{
+      padding: 16px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      border-bottom: 1px solid rgba(58,46,42,0.08);
+      background: rgba(255,249,242,0.70);
+    }
+    .panelHead h2{
+      margin:0;
+      font-family: "Playfair Display", serif;
+      font-size: 22px;
+      letter-spacing: -0.2px;
+    }
+    .panelHead p{
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: rgba(58,46,42,0.72);
+      line-height: 1.5;
+      max-width: 70ch;
+    }
+    .panelBody{ padding: 18px; }
+
+    .twoCol{
+      display:grid;
+      grid-template-columns: 0.75fr 1.25fr;
+      gap: 14px;
+      align-items:start;
+    }
+    .card{
+      border-radius: var(--r);
+      border: 1px solid rgba(58,46,42,0.10);
+      background: rgba(255,255,255,0.75);
+      box-shadow: 0 10px 22px rgba(58,46,42,0.06);
+      padding: 14px;
+      position: relative;
+      overflow:hidden;
+    }
+    .card h3{
+      margin: 0;
+      font-family: "Playfair Display", serif;
+      font-size: 16px;
+    }
+    .row{
+      display:flex;
+      gap: 10px;
+      align-items:center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap: 6px;
+      flex: 1;
+      min-width: 160px;
+    }
+    label{
+      font-size: 12px;
+      color: rgba(58,46,42,0.75);
+      font-weight: 700;
+    }
+    input[type="text"], input[type="tel"], input[type="url"], textarea, select{
+      border-radius: 14px;
+      border: 1px solid rgba(58,46,42,0.12);
+      background: rgba(255,249,242,0.78);
+      padding: 10px 12px;
+      outline: none;
+      font-size: 13px;
+      color: rgba(58,46,42,0.90);
+    }
+    textarea{ resize: vertical; min-height: 88px; }
+    .hint{
+      font-size: 12px;
+      color: rgba(58,46,42,0.65);
+      line-height: 1.5;
+      margin-top: 8px;
+    }
+
+    .list{ display:grid; gap: 10px; margin-top: 12px; }
+    .item{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 18px;
+      border: 1px solid rgba(58,46,42,0.10);
+      background: rgba(255,255,255,0.72);
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+    .item:hover{ transform: translateY(-1px); box-shadow: 0 10px 22px rgba(58,46,42,0.06); }
+
+    .itemLeft{ display:flex; gap:10px; align-items:flex-start; }
+    .thumb{
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      border: 1px solid rgba(58,46,42,0.10);
+      background: rgba(246,193,204,0.35);
+      overflow:hidden;
+      flex: 0 0 auto;
+    }
+    .thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    .itemLeft strong{ display:block; font-size: 13px; }
+    .itemLeft span{ display:block; font-size: 12px; color: rgba(58,46,42,0.65); margin-top: 2px; }
+
+    .tag{
+      font-size: 11px;
+      font-weight: 900;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(230,182,92,0.65);
+      background: rgba(230,182,92,0.18);
+      color: rgba(58,46,42,0.95);
+      white-space: nowrap;
+    }
+    .tag.rose{ border-color: rgba(201,58,74,0.35); background: rgba(201,58,74,0.10); }
+
+    .itemRight{
+      display:flex;
+      gap: 8px;
+      align-items:center;
+      flex-wrap: wrap;
+      justify-content:flex-end;
+    }
+    .iconBtn{
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(230,182,92,0.55);
+      background: rgba(255,249,242,0.78);
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+    .iconBtn:hover{ transform: translateY(-1px); box-shadow: 0 10px 22px rgba(58,46,42,0.08); }
+
+    .mapWrap{
+      border-radius: calc(var(--r) + 2px);
+      border: 1px solid rgba(58,46,42,0.10);
+      overflow:hidden;
+      background: rgba(255,255,255,0.70);
+      box-shadow: 0 10px 22px rgba(58,46,42,0.06);
+    }
+    iframe{ width:100%; height: 440px; border:0; }
+
+    /* Toast */
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      background: rgba(255,249,242,0.92);
+      border: 1px solid rgba(58,46,42,0.12);
+      border-radius: 999px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+      font-size: 13px;
+      color: rgba(58,46,42,0.85);
+      display:none;
+      z-index: 50;
+    }
+
+    /* Modal */
+    .modalBack{
+      position: fixed;
+      inset: 0;
+      background: rgba(58,46,42,0.35);
+      backdrop-filter: blur(6px);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 18px;
+      z-index: 60;
+    }
+    .modal{
+      width: min(760px, 100%);
+      border-radius: 28px;
+      border: 1px solid rgba(58,46,42,0.12);
+      background: rgba(255,255,255,0.92);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .modalHead{
+      padding: 16px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      background: rgba(255,249,242,0.86);
+      border-bottom: 1px solid rgba(58,46,42,0.08);
+    }
+    .modalHead strong{
+      font-family: "Playfair Display", serif;
+      font-size: 18px;
+    }
+    .modalBody{ padding: 18px; }
+    .closeBtn{
+      border: 1px solid rgba(58,46,42,0.14);
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: rgba(255,255,255,0.72);
+      cursor:pointer;
+      font-weight: 900;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .heroWrap{ grid-template-columns: 1fr; }
+      .twoCol{ grid-template-columns: 1fr; }
+      .pill input{ width: 140px; }
+      iframe{ height: 380px; }
+    }
+    @media (max-width: 740px){
+      .tabs{ display:none; }
+      .right{ min-width: auto; }
+      .pill input{ width: 110px; }
+      iframe{ height: 330px; }
+      .quickRow{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="container">
+    <div class="nav">
+      <a class="brand" href="#top" aria-label="ScoobyTales Home">
+        <div class="appicon" aria-hidden="true">
+          <img src="IMG_0106.jpg" alt="ScoobyTales icon">
+        </div>
+        <div class="brandtext">
+          <strong>ScoobyTales</strong>
+          <span>Stories • Lost & Found • Nearby Care</span>
+        </div>
+      </a>
+
+      <div class="tabs" role="tablist" aria-label="ScoobyTales sections">
+        <button class="tab active" role="tab" aria-selected="true" data-view="feed">✨ Feed</button>
+        <button class="tab" role="tab" aria-selected="false" data-view="lost">🔎 Lost & Found</button>
+        <button class="tab" role="tab" aria-selected="false" data-view="care">🗺️ Nearby Care</button>
+        <button class="tab" role="tab" aria-selected="false" data-view="trainers">🎓 Trainers</button>
+      </div>
+
+      <div class="right">
+        <div class="pill" title="Search stories, lost pets, vets, trainers">
+          <span aria-hidden="true">⌕</span>
+          <input id="globalSearch" placeholder="Search…" autocomplete="off" />
+        </div>
+        <button class="btn btn-primary" id="openCreate">Create</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="heroWrap">
+        <div class="heroCard">
+          <div class="heroLeft">
+            <div class="kicker"><span class="dot" aria-hidden="true"></span> Fun, friendly, story-first pet community</div>
+            <h1>
+              Tell adorable tales,
+              <span style="color:var(--rose);">find</span> lost pets, and get
+              <span style="color:var(--gold);">nearby care</span>—all in one place.
+            </h1>
+            <p class="sub">
+              ScoobyTales is a playful-yet-premium UI concept built for pet parents. Post mini-stories, report lost/found pets, and open Google Maps for vets & trainers near you.
+            </p>
+            <div class="heroActions">
+              <button class="btn btn-primary" id="jumpFeed">Explore Feed</button>
+              <button class="btn btn-gold" id="jumpLost">Report Lost/Found</button>
+              <button class="btn" id="jumpCare">Find Nearby Vets</button>
+            </div>
+
+            <div class="quickRow" aria-label="Quick highlights">
+              <div class="quick"><strong>Lost & Found</strong><span>Post alerts + location + contact</span></div>
+              <div class="quick"><strong>Nearby Vet Care</strong><span>Google Maps embed + open link</span></div>
+              <div class="quick"><strong>Pet Trainers</strong><span>Save contacts + quick call</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HERO IMAGE -->
+        <div class="cover" aria-label="ScoobyTales cover image">
+          If your hero image doesn't show, ensure IMG_0106.jpg is in the same folder as index.html.
+          <img id="heroImg" alt="ScoobyTales hero" src="IMG_0106.jpg" />
+          <div class="coverOverlay" aria-hidden="true"></div>
+          <div class="coverBadge">
+            <div>
+              <strong>Featured Tale ✨</strong>
+              <span id="featuredLine">“Paws, hearts, and happy tails.”</span>
+            </div>
+            <button class="btn btn-primary" id="randomTale" type="button">Surprise me</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEWS -->
+      <div class="grid">
+        <!-- FEED -->
+        <section class="panel" id="view-feed" style="display:block;">
+          <div class="panelHead">
+            <div>
+              <h2>Story Feed</h2>
+              <p>Post mini-tales, milestones, and cute moments. Use the search bar to filter.</p>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:flex-end;">
+              <select id="feedFilter" aria-label="Feed filter">
+                <option value="all">All</option>
+                <option value="featured">Featured</option>
+                <option value="milestone">Milestone</option>
+                <option value="rescue">Rescue</option>
+              </select>
+              <button class="btn" id="seedDemo">Add Demo Stories</button>
+            </div>
+          </div>
+          <div class="panelBody">
+            <div class="list" id="feedList"></div>
+            <p class="hint">Tip: In “Create”, paste an AI image URL for your post (or host images in the repo).</p>
+          </div>
+        </section>
+
+        <!-- LOST & FOUND -->
+        <section class="panel" id="view-lost" style="display:none;">
+          <div class="panelHead">
+            <div>
+              <h2>Lost & Found</h2>
+              <p>Create alerts for missing pets or found pets. Saved locally in your browser for this demo.</p>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:flex-end;">
+              <select id="lfFilter" aria-label="Lost and found filter">
+                <option value="all">All</option>
+                <option value="lost">Lost</option>
+                <option value="found">Found</option>
+              </select>
+              <button class="btn btn-gold" id="openMapLost">Open Maps</button>
+            </div>
+          </div>
+          <div class="panelBody">
+            <div class="twoCol">
+              <div class="card">
+                <h3>Create Alert</h3>
+
+                <div class="row">
+                  <div class="field">
+                    <label>Type</label>
+                    <select id="lfType">
+                      <option value="lost">Lost</option>
+                      <option value="found">Found</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Pet name</label>
+                    <input id="lfName" type="text" placeholder="e.g., Scooby" />
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="field">
+                    <label>Breed / details</label>
+                    <input id="lfDetails" type="text" placeholder="e.g., Golden, red collar" />
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="field">
+                    <label>Last seen location (area/city)</label>
+                    <input id="lfLocation" type="text" placeholder="e.g., Bhiwani" />
+                  </div>
+                  <div class="field">
+                    <label>Contact phone</label>
+                    <input id="lfPhone" type="tel" placeholder="e.g., +91…" />
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="field">
+                    <label>Photo URL (optional)</label>
+                    <input id="lfPhoto" type="url" placeholder="https://…" />
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="field">
+                    <label>Description</label>
+                    <textarea id="lfDesc" placeholder="Marks, temperament, reward, etc…"></textarea>
+                  </div>
+                </div>
+
+                <div class="row" style="justify-content:space-between;">
+                  <button class="btn btn-primary" id="saveLF">Post Alert</button>
+                  <button class="btn" id="clearLF">Clear</button>
+                </div>
+
+                <p class="hint">Use 🗺 on a post to open Google Maps search/directions.</p>
+              </div>
+
+              <div class="card">
+                <h3>Live Alerts</h3>
+                <div class="list" id="lfList"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- NEARBY CARE -->
+        <section class="panel" id="view-care" style="display:none;">
+          <div class="panelHead">
+            <div>
+              <h2>Nearby Vet Care</h2>
+              <p>Search vets, hospitals, grooming, shelters — via Google Maps embed (no API key needed).</p>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:flex-end;">
+              <input id="careLocation" type="text" placeholder="Enter your city/area"
+                     style="border-radius:999px; padding:10px 12px; border:1px solid rgba(58,46,42,0.12); background:rgba(255,249,242,0.78); width: 220px;" />
+              <select id="careType" aria-label="Care type">
+                <option value="veterinary clinic">Vet clinics</option>
+                <option value="pet hospital">Pet hospitals</option>
+                <option value="pet grooming">Grooming</option>
+                <option value="animal shelter">Shelters</option>
+              </select>
+              <button class="btn btn-primary" id="updateCareMap">Search</button>
+              <button class="btn" id="openCareMaps">Open in Maps</button>
+            </div>
+          </div>
+          <div class="panelBody">
+            <div class="mapWrap">
+              <iframe id="careMap" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=veterinary%20clinic%20near%20Delhi&output=embed"></iframe>
+            </div>
+            <p class="hint">If you later want real pins + autocomplete, we can add Google Places API.</p>
+          </div>
+        </section>
+
+        <!-- TRAINERS -->
+        <section class="panel" id="view-trainers" style="display:none;">
+          <div class="panelHead">
+            <div>
+              <h2>Pet Trainers</h2>
+              <p>Save trainer contacts and open them quickly. You can also search trainers in Google Maps.</p>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:flex-end;">
+              <input id="trainerLocation" type="text" placeholder="Enter your city/area"
+                     style="border-radius:999px; padding:10px 12px; border:1px solid rgba(58,46,42,0.12); background:rgba(255,249,242,0.78); width: 220px;" />
+              <button class="btn btn-gold" id="openTrainerMaps">Search in Maps</button>
+            </div>
+          </div>
+          <div class="panelBody">
+            <div class="twoCol">
+              <div class="card">
+                <h3>Add Trainer</h3>
+
+                <div class="row">
+                  <div class="field">
+                    <label>Name</label>
+                    <input id="trName" type="text" placeholder="e.g., Paws & Progress" />
+                  </div>
+                  <div class="field">
+                    <label>Specialty</label>
+                    <select id="trSpec">
+                      <option>Basic obedience</option>
+                      <option>Behaviour & anxiety</option>
+                      <option>Puppy training</option>
+                      <option>Agility</option>
+                      <option>Leash training</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="field">
+                    <label>Phone</label>
+                    <input id="trPhone" type="tel" placeholder="e.g., +91…" />
+                  </div>
+                  <div class="field">
+                    <label>Website (optional)</label>
+                    <input id="trWeb" type="url" placeholder="https://…" />
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="field">
+                    <label>Notes</label>
+                    <textarea id="trNotes" placeholder="Pricing, timings, experience…"></textarea>
+                  </div>
+                </div>
+
+                <div class="row" style="justify-content:space-between;">
+                  <button class="btn btn-primary" id="saveTrainer">Save Trainer</button>
+                  <button class="btn" id="seedTrainers">Add Demo Trainers</button>
+                </div>
+              </div>
+
+              <div class="card">
+                <h3>Saved Trainers</h3>
+                <div class="list" id="trainerList"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Create Modal -->
+<div class="modalBack" id="modalBack" role="dialog" aria-modal="true" aria-label="Create post">
+  <div class="modal">
+    <div class="modalHead">
+      <strong>Create</strong>
+      <button class="closeBtn" id="closeModal" aria-label="Close">Close</button>
+    </div>
+    <div class="modalBody">
+      <div class="row">
+        <div class="field">
+          <label>What are you creating?</label>
+          <select id="createType">
+            <option value="story">Story (Feed)</option>
+            <option value="lost">Lost alert</option>
+            <option value="found">Found alert</option>
+            <option value="trainer">Trainer contact</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Title / Name</label>
+          <input id="createTitle" type="text" placeholder="e.g., Luna’s first café date" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Category</label>
+          <select id="createCategory">
+            <option value="featured">Featured</option>
+            <option value="milestone">Milestone</option>
+            <option value="rescue">Rescue</option>
+            <option value="everyday">Everyday</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Location (optional)</label>
+          <input id="createLocation" type="text" placeholder="e.g., Lucknow" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Image URL (optional)</label>
+          <input id="createImage" type="url" placeholder="Paste AI image URL or hosted image link" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Description</label>
+          <textarea id="createDesc" placeholder="Write your tale or details…"></textarea>
+        </div>
+      </div>
+
+      <div class="row" style="justify-content:space-between;">
+        <button class="btn btn-primary" id="createSave">Save</button>
+        <button class="btn btn-gold" id="createUseYourImage">Use Your Image</button>
+      </div>
+
+      <p class="hint">“Use Your Image” will set the post image to IMG_0106.jpg (works on GitHub Pages).</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // -------------------------------
+  // Storage
+  // -------------------------------
+  const LS = {
+    feed: "scoobytales_feed_v2",
+    lf: "scoobytales_lf_v2",
+    trainers: "scoobytales_trainers_v2",
+    view: "scoobytales_view_v2"
+  };
+
+  const YOUR_IMAGE = "IMG_0106.jpg";
+
+  function load(key, fallback){
+    try{
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    }catch{
+      return fallback;
+    }
+  }
+  function save(key, value){
+    localStorage.setItem(key, JSON.stringify(value));
+  }
+
+  // -------------------------------
+  // Helpers
+  // -------------------------------
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.style.display = "block";
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=> toastEl.style.display = "none", 2200);
+  }
+
+  function escapeHtml(str=""){
+    return str
+      .replaceAll("&","&amp;")
+      .replaceAll("<","&lt;")
+      .replaceAll(">","&gt;")
+      .replaceAll('"',"&quot;")
+      .replaceAll("'","&#039;");
+  }
+
+  function mapsSearch(query){
+    window.open("https://www.google.com/maps/search/" + encodeURIComponent(query), "_blank", "noopener,noreferrer");
+  }
+
+  // -------------------------------
+  // Tabs / Views
+  // -------------------------------
+  const views = ["feed","lost","care","trainers"];
+  const tabBtns = Array.from(document.querySelectorAll(".tab"));
+
+  function setView(view){
+    for(const v of views){
+      document.getElementById("view-"+v).style.display = (v===view) ? "block" : "none";
+    }
+    tabBtns.forEach(btn=>{
+      const active = btn.dataset.view === view;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    save(LS.view, view);
+  }
+
+  tabBtns.forEach(btn => btn.addEventListener("click", () => setView(btn.dataset.view)));
+
+  document.getElementById("jumpFeed").addEventListener("click", ()=> setView("feed"));
+  document.getElementById("jumpLost").addEventListener("click", ()=> setView("lost"));
+  document.getElementById("jumpCare").addEventListener("click", ()=> setView("care"));
+
+  // -------------------------------
+  // Featured line
+  // -------------------------------
+  const lines = [
+    "“Mochi’s golden-hour walk turned into a love story.”",
+    "“Coco went from rescue to royalty in one week.”",
+    "“Nova learned ‘stay’… then posed like a model.”",
+    "“Luna’s first café date (and a tiny cupcake).”",
+    "“Today’s vibe: hearts, paws, and happy tails.”"
+  ];
+  document.getElementById("randomTale").addEventListener("click", ()=>{
+    document.getElementById("featuredLine").textContent = lines[Math.floor(Math.random()*lines.length)];
+    toast("New featured tale ✨");
+  });
+
+  // -------------------------------
+  // Modal
+  // -------------------------------
+  const modalBack = document.getElementById("modalBack");
+  document.getElementById("openCreate").addEventListener("click", ()=> modalBack.style.display="flex");
+  document.getElementById("closeModal").addEventListener("click", ()=> modalBack.style.display="none");
+  modalBack.addEventListener("click", (e)=>{ if(e.target === modalBack) modalBack.style.display="none"; });
+
+  document.getElementById("createUseYourImage").addEventListener("click", ()=>{
+    document.getElementById("createImage").value = YOUR_IMAGE;
+    toast("Added your image ✅");
+  });
+
+  // -------------------------------
+  // Data + render
+  // -------------------------------
+  function timeAgo(ts){
+    const diff = Date.now()-ts;
+    const m = Math.floor(diff/60000);
+    if(m<1) return "just now";
+    if(m<60) return `${m}m ago`;
+    const h = Math.floor(m/60);
+    if(h<24) return `${h}h ago`;
+    return `${Math.floor(h/24)}d ago`;
+  }
+
+  // Feed
+  let feed = load(LS.feed, [
+    { id: crypto.randomUUID(), title:"Mochi • Golden Hour Walk", category:"featured", location:"", desc:"The sky turned gold and Mochi decided it was photo time.", img: YOUR_IMAGE, ts: Date.now()-2*60*60*1000 },
+    { id: crypto.randomUUID(), title:"Nova • First Snow", category:"milestone", location:"", desc:"Tiny paws in snow. Big drama. 10/10 would roll again.", img: YOUR_IMAGE, ts: Date.now()-6*60*60*1000 }
+  ]);
+
+  const feedList = document.getElementById("feedList");
+  const feedFilter = document.getElementById("feedFilter");
+
+  function renderFeed(){
+    const q = (document.getElementById("globalSearch").value||"").trim().toLowerCase();
+    const f = feedFilter.value;
+
+    const filtered = feed.slice().sort((a,b)=>b.ts-a.ts)
+      .filter(x => f==="all" ? true : x.category===f)
+      .filter(x => !q ? true : (
+        (x.title||"").toLowerCase().includes(q) ||
+        (x.desc||"").toLowerCase().includes(q) ||
+        (x.location||"").toLowerCase().includes(q) ||
+        (x.category||"").toLowerCase().includes(q)
+      ));
+
+    if(filtered.length===0){
+      feedList.innerHTML = `<div class="item"><div class="itemLeft"><div class="thumb"></div><div><strong>No matches</strong><span>Try a different search.</span></div></div><div class="tag">Tip</div></div>`;
+      return;
+    }
+
+    feedList.innerHTML = filtered.map(p=>{
+      const tagClass = p.category==="milestone" ? "rose" : "";
+      const tagText = p.category.charAt(0).toUpperCase()+p.category.slice(1);
+      const loc = p.location ? ` • ${escapeHtml(p.location)}` : "";
+      const img = p.img || YOUR_IMAGE;
+
+      return `
+        <div class="item" data-id="${p.id}">
+          <div class="itemLeft">
+            <div class="thumb">${img ? `<img alt="Story" src="${escapeHtml(img)}">` : ""}</div>
+            <div>
+              <strong>${escapeHtml(p.title)}</strong>
+              <span>${timeAgo(p.ts)}${loc}</span>
+              <span style="margin-top:6px; display:block; color: rgba(58,46,42,0.78);">${escapeHtml(p.desc||"")}</span>
+            </div>
+          </div>
+          <div class="itemRight">
+            <div class="tag ${tagClass}">${tagText}</div>
+            <button class="iconBtn" data-act="save" title="Save">✦</button>
+            <button class="iconBtn" data-act="share" title="Share">↗</button>
+            <button class="iconBtn" data-act="del" title="Delete">🗑</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  feedList.addEventListener("click", (e)=>{
+    const btn = e.target.closest("button[data-act]");
+    if(!btn) return;
+    const id = e.target.closest(".item")?.dataset?.id;
+    const post = feed.find(x=>x.id===id);
+    if(!post) return;
+
+    const act = btn.dataset.act;
+    if(act==="save") toast("Saved ✦ (demo)");
+    if(act==="share"){
+      const text = `ScoobyTales: ${post.title} — ${post.desc}`;
+      if(navigator.share){
+        navigator.share({ title:"ScoobyTales", text }).catch(()=>{});
+      } else {
+        navigator.clipboard?.writeText(text);
+        toast("Copied share text");
+      }
+    }
+    if(act==="del"){
+      feed = feed.filter(x=>x.id!==id);
+      save(LS.feed, feed);
+      renderFeed();
+      toast("Deleted");
+    }
+  });
+
+  feedFilter.addEventListener("change", renderFeed);
+  document.getElementById("seedDemo").addEventListener("click", ()=>{
+    feed.unshift({
+      id: crypto.randomUUID(),
+      title: "Coco • Rescue to Royalty",
+      category: "rescue",
+      location: "",
+      desc: "A tiny brave heart, now living her best life.",
+      img: YOUR_IMAGE,
+      ts: Date.now()
+    });
+    save(LS.feed, feed);
+    renderFeed();
+    toast("Demo story added");
+  });
+
+  // Lost & Found
+  let lf = load(LS.lf, []);
+  const lfList = document.getElementById("lfList");
+  const lfFilter = document.getElementById("lfFilter");
+
+  function renderLF(){
+    const q = (document.getElementById("globalSearch").value||"").trim().toLowerCase();
+    const f = lfFilter.value;
+
+    const filtered = lf.slice().sort((a,b)=>b.ts-a.ts)
+      .filter(x => f==="all" ? true : x.type===f)
+      .filter(x => !q ? true : (
+        (x.name||"").toLowerCase().includes(q) ||
+        (x.details||"").toLowerCase().includes(q) ||
+        (x.location||"").toLowerCase().includes(q) ||
+        (x.desc||"").toLowerCase().includes(q)
+      ));
+
+    if(filtered.length===0){
+      lfList.innerHTML = `<div class="item"><div class="itemLeft"><div class="thumb"></div><div><strong>No alerts yet</strong><span>Create one using the form.</span></div></div><div class="tag">Ready</div></div>`;
+      return;
+    }
+
+    lfList.innerHTML = filtered.map(x=>{
+      const isLost = x.type==="lost";
+      const tag = isLost ? "Lost" : "Found";
+      const tagClass = isLost ? "rose" : "";
+      const img = x.photo || "";
+
+      return `
+        <div class="item" data-id="${x.id}">
+          <div class="itemLeft">
+            <div class="thumb">${img ? `<img alt="Pet" src="${escapeHtml(img)}">` : ""}</div>
+            <div>
+              <strong>${escapeHtml(x.name||"Unnamed pet")} • ${escapeHtml(x.details||"Details")}</strong>
+              <span>${timeAgo(x.ts)} • ${escapeHtml(x.location||"Unknown location")}</span>
+              <span style="margin-top:6px; display:block; color: rgba(58,46,42,0.78);">${escapeHtml(x.desc||"")}</span>
+              <span style="margin-top:6px; display:block; color: rgba(58,46,42,0.70);">☎ ${escapeHtml(x.phone||"No phone")}</span>
+            </div>
+          </div>
+          <div class="itemRight">
+            <div class="tag ${tagClass}">${tag}</div>
+            <button class="iconBtn" data-act="map" title="Open in Maps">🗺</button>
+            <button class="iconBtn" data-act="copy" title="Copy phone">📋</button>
+            <button class="iconBtn" data-act="del" title="Delete">🗑</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  lfList.addEventListener("click", (e)=>{
+    const btn = e.target.closest("button[data-act]");
+    if(!btn) return;
+    const id = e.target.closest(".item")?.dataset?.id;
+    const x = lf.find(p=>p.id===id);
+    if(!x) return;
+
+    const act = btn.dataset.act;
+    if(act==="map") mapsSearch(`${x.type} pet near ${x.location||"me"}`);
+    if(act==="copy"){ navigator.clipboard?.writeText(x.phone||""); toast("Phone copied"); }
+    if(act==="del"){ lf = lf.filter(p=>p.id!==id); save(LS.lf, lf); renderLF(); toast("Deleted"); }
+  });
+
+  document.getElementById("saveLF").addEventListener("click", ()=>{
+    const type = document.getElementById("lfType").value;
+    const name = document.getElementById("lfName").value.trim();
+    const details = document.getElementById("lfDetails").value.trim();
+    const location = document.getElementById("lfLocation").value.trim();
+    const phone = document.getElementById("lfPhone").value.trim();
+    const photo = document.getElementById("lfPhoto").value.trim();
+    const desc = document.getElementById("lfDesc").value.trim();
+
+    if(!location || !phone){ toast("Add at least location + phone"); return; }
+
+    lf.unshift({ id: crypto.randomUUID(), type, name, details, location, phone, photo, desc, ts: Date.now() });
+    save(LS.lf, lf);
+    renderLF();
+    toast("Alert posted");
+  });
+
+  document.getElementById("clearLF").addEventListener("click", ()=>{
+    ["lfName","lfDetails","lfLocation","lfPhone","lfPhoto","lfDesc"].forEach(id => document.getElementById(id).value="");
+    toast("Cleared");
+  });
+
+  lfFilter.addEventListener("change", renderLF);
+  document.getElementById("openMapLost").addEventListener("click", ()=>{
+    const loc = (document.getElementById("lfLocation").value||"").trim();
+    mapsSearch(`${lfFilter.value==="found" ? "found pet" : "lost pet"} near ${loc||"me"}`);
+  });
+
+  // Nearby care
+  const careMap = document.getElementById("careMap");
+  const careLocation = document.getElementById("careLocation");
+  const careType = document.getElementById("careType");
+
+  function updateCare(){
+    const loc = (careLocation.value || "Delhi").trim();
+    const type = careType.value;
+    const q = `${type} near ${loc}`;
+    careMap.src = `https://www.google.com/maps?q=${encodeURIComponent(q)}&output=embed`;
+    toast("Updated map");
+  }
+  document.getElementById("updateCareMap").addEventListener("click", updateCare);
+  document.getElementById("openCareMaps").addEventListener("click", ()=>{
+    const loc = (careLocation.value || "Delhi").trim();
+    mapsSearch(`${careType.value} near ${loc}`);
+  });
+
+  // Trainers
+  let trainers = load(LS.trainers, []);
+  const trainerList = document.getElementById("trainerList");
+
+  function renderTrainers(){
+    const q = (document.getElementById("globalSearch").value||"").trim().toLowerCase();
+    const filtered = trainers.slice().sort((a,b)=>b.ts-a.ts)
+      .filter(x => !q ? true : (
+        (x.name||"").toLowerCase().includes(q) ||
+        (x.spec||"").toLowerCase().includes(q) ||
+        (x.notes||"").toLowerCase().includes(q)
+      ));
+
+    if(filtered.length===0){
+      trainerList.innerHTML = `<div class="item"><div class="itemLeft"><div class="thumb"></div><div><strong>No trainers saved</strong><span>Add one from the form.</span></div></div><div class="tag">Tip</div></div>`;
+      return;
+    }
+
+    trainerList.innerHTML = filtered.map(t=>{
+      return `
+        <div class="item" data-id="${t.id}">
+          <div class="itemLeft">
+            <div class="thumb"></div>
+            <div>
+              <strong>${escapeHtml(t.name)}</strong>
+              <span>${escapeHtml(t.spec)} • ☎ ${escapeHtml(t.phone||"N/A")}</span>
+              <span style="margin-top:6px; display:block; color: rgba(58,46,42,0.78);">${escapeHtml(t.notes||"")}</span>
+            </div>
+          </div>
+          <div class="itemRight">
+            <div class="tag">Trainer</div>
+            <button class="iconBtn" data-act="call" title="Call">📞</button>
+            <button class="iconBtn" data-act="web" title="Website">↗</button>
+            <button class="iconBtn" data-act="del" title="Delete">🗑</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  trainerList.addEventListener("click", (e)=>{
+    const btn = e.target.closest("button[data-act]");
+    if(!btn) return;
+    const id = e.target.closest(".item")?.dataset?.id;
+    const t = trainers.find(x=>x.id===id);
+    if(!t) return;
+
+    const act = btn.dataset.act;
+    if(act==="call"){
+      if(t.phone) window.location.href = `tel:${t.phone}`;
+      else toast("No phone saved");
+    }
+    if(act==="web"){
+      if(t.web) window.open(t.web, "_blank", "noopener,noreferrer");
+      else toast("No website saved");
+    }
+    if(act==="del"){
+      trainers = trainers.filter(x=>x.id!==id);
+      save(LS.trainers, trainers);
+      renderTrainers();
+      toast("Deleted");
+    }
+  });
+
+  document.getElementById("saveTrainer").addEventListener("click", ()=>{
+    const name = document.getElementById("trName").value.trim();
+    const spec = document.getElementById("trSpec").value;
+    const phone = document.getElementById("trPhone").value.trim();
+    const web = document.getElementById("trWeb").value.trim();
+    const notes = document.getElementById("trNotes").value.trim();
+
+    if(!name || !phone){ toast("Add name + phone"); return; }
+
+    trainers.unshift({ id: crypto.randomUUID(), name, spec, phone, web, notes, ts: Date.now() });
+    save(LS.trainers, trainers);
+    renderTrainers();
+    toast("Trainer saved");
+  });
+
+  document.getElementById("seedTrainers").addEventListener("click", ()=>{
+    const demo = [
+      { name:"Paws & Progress", spec:"Basic obedience", phone:"+91 99999 11111", web:"", notes:"Gentle training • 45-min sessions" },
+      { name:"Calm Canines", spec:"Behaviour & anxiety", phone:"+91 99999 22222", web:"", notes:"Fear-free methods • Home visits" }
+    ];
+    trainers = demo.map(x=>({ id: crypto.randomUUID(), ...x, ts: Date.now() })) .concat(trainers);
+    save(LS.trainers, trainers);
+    renderTrainers();
+    toast("Demo trainers added");
+  });
+
+  document.getElementById("openTrainerMaps").addEventListener("click", ()=>{
+    const loc = (document.getElementById("trainerLocation").value||"").trim();
+    mapsSearch(`pet trainers near ${loc||"me"}`);
+  });
+
+  // Create modal routing
+  document.getElementById("createSave").addEventListener("click", ()=>{
+    const type = document.getElementById("createType").value;
+    const title = document.getElementById("createTitle").value.trim();
+    const category = document.getElementById("createCategory").value;
+    const location = document.getElementById("createLocation").value.trim();
+    const img = document.getElementById("createImage").value.trim();
+    const desc = document.getElementById("createDesc").value.trim();
+
+    if(!title){ toast("Add a title/name"); return; }
+
+    if(type==="story"){
+      feed.unshift({ id: crypto.randomUUID(), title, category, location, desc, img: img || YOUR_IMAGE, ts: Date.now() });
+      save(LS.feed, feed);
+      renderFeed();
+      setView("feed");
+      toast("Story posted");
+    }
+
+    if(type==="lost" || type==="found"){
+      lf.unshift({ id: crypto.randomUUID(), type, name: title, details: category, location, phone:"", photo: img, desc, ts: Date.now() });
+      save(LS.lf, lf);
+      renderLF();
+      setView("lost");
+      toast("Alert created");
+    }
+
+    if(type==="trainer"){
+      trainers.unshift({ id: crypto.randomUUID(), name: title, spec: category, phone:"", web: img, notes: desc, ts: Date.now() });
+      save(LS.trainers, trainers);
+      renderTrainers();
+      setView("trainers");
+      toast("Trainer card created");
+    }
+
+    modalBack.style.display="none";
+    ["createTitle","createLocation","createImage","createDesc"].forEach(id=> document.getElementById(id).value="");
+  });
+
+  // Global search
+  document.getElementById("globalSearch").addEventListener("input", ()=>{
+    renderFeed();
+    renderLF();
+    renderTrainers();
+  });
+
+  // Startup
+  setView(load(LS.view, "feed"));
+  save(LS.feed, feed);
+  renderFeed();
+  renderLF();
+  renderTrainers();
+</script>
+</body>
+</html>
